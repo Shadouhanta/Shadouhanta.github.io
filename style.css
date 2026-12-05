@@ -49,6 +49,11 @@ ul.feat { padding-left: 20px; margin: 14px 0 0; }
 ul.feat li { margin: 4px 0; }
 .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
 .shots img { width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--edge); display: block; }
+.test { margin-top: 22px; padding: 14px 18px; border: 2px solid var(--edge); border-radius: 10px; background: #1b1511; }
+.test h3 { font-size: 30px; line-height: 1; margin: 0 0 6px; color: var(--gold); }
+.test p { margin: 0; color: var(--soft); }
+.test ol { margin: 8px 0 0; padding-left: 22px; }
+.test li { margin: 4px 0; }
 @media (max-width: 640px) {
   .shots { grid-template-columns: repeat(2, 1fr); }
   .hero h1 { font-size: 48px; }
