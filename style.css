@@ -38,6 +38,9 @@ nav a:hover { color: var(--gold); }
 @keyframes fly { 0% { transform: none; opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(260%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .archer, .archer.shot .arrow { animation: none !important; } }
 .hero p { color: var(--soft); max-width: 620px; margin: 0 auto; }
+.social { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.social a { font-family: "Jersey 15", system-ui, sans-serif; font-size: 22px; letter-spacing: .03em; color: var(--gold); text-decoration: none; border: 2px solid var(--edge); border-radius: 8px; padding: 2px 16px; background: var(--panel); }
+.social a:hover { color: #1b1511; background: var(--gold); border-color: var(--gold); }
 
 .game { background: var(--panel); border: 2px solid var(--edge); border-radius: 14px; padding: 24px; margin: 24px 0; }
 .game .head { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
