@@ -20,6 +20,13 @@ nav a:hover { color: var(--gold); }
 .langs button { font-size: 18px; background: none; color: var(--soft); border: 2px solid var(--edge); border-radius: 6px; padding: 2px 10px; cursor: pointer; }
 .langs button.on { color: #1b1511; background: var(--gold); border-color: var(--gold); }
 
+/* the call at the top of the page; at release it becomes the Google Play button */
+.cta { display: block; margin: 16px 0 0; padding: 10px 16px; text-align: center; text-decoration: none; color: #fff; background: var(--green); border: 2px solid #2f7a3a; border-radius: 10px; font-size: 17px; }
+.cta b { font-family: "Jersey 15", system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: .03em; color: var(--gold); }
+.cta u { white-space: nowrap; font-weight: 600; }
+.cta:hover { background: #5cc069; }
+.test { scroll-margin-top: 80px; }
+
 .hero { text-align: center; padding: 36px 0 28px; overflow: hidden; }
 .hero h1 { font-size: 64px; line-height: 1; margin: 0 0 10px; color: var(--gold); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
