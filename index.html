@@ -6,7 +6,7 @@
 <title>JBBY Games</title>
 <meta name="description" content="JBBY Games is an independent game studio. First game: Infinity Battle, a turn-based match-3 battler for Android.">
 <link rel="icon" type="image/png" href="img/studio_mark.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -145,12 +145,21 @@
   b.addEventListener("click", function () {
     var box = document.createElement("div"), f = document.createElement("iframe");
     box.className = "player";
-    f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-video") + "?autoplay=1&rel=0&playsinline=1";
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-video") + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1";
     f.title = "Infinity Battle trailer";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     box.appendChild(f);
-    b.parentNode.replaceChild(box, b);
+    // our own volume bar: YouTube hides its own in a player this narrow
+    var row = document.createElement("label"), bar = document.createElement("input");
+    row.className = "volume"; row.appendChild(document.createTextNode("\uD83D\uDD0A "));
+    bar.type = "range"; bar.min = 0; bar.max = 100; bar.value = 100; bar.setAttribute("aria-label", "Volume");
+    function say(func, args) { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "https://www.youtube-nocookie.com"); }
+    bar.addEventListener("input", function () { var v = +bar.value; if (v > 0) say("unMute"); else say("mute"); say("setVolume", [v]); });
+    row.appendChild(bar);
+    var wrap = b.parentNode;
+    wrap.replaceChild(box, b);
+    wrap.appendChild(row);
   });
 })();
 </script>
